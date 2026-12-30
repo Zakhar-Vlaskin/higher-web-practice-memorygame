@@ -1,0 +1,17 @@
+<svg
+  width="24"
+  height="24"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  stroke="#183244"
+  stroke-width="1.65"
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role="img"
+  aria-label="Кубок"
+>
+  <path
+    d="M6.5 3.5h11v5a5.5 5.5 0 1 1-11 0zM6.5 5.5h-4c0 4 2.2 6 5 6m10-6h4c0 4-2.2 6-5 6M12 14v4m-4 2.5h8M9 20.5l1-2.5h4l1 2.5"
+  />
+</svg>

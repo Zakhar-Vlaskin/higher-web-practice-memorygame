@@ -1,0 +1,96 @@
+:root {
+  /* Цвета */
+  --color-paper: #fcf5ec; /* Фон страницы, окон и светлый текст кнопок */
+  --color-ink: #183244; /* Текст, основные кнопки и рубашки карточек */
+  --color-accent: #ae3620; /* Логотип, выделение и лучший результат */
+  --color-gold: #eec36e; /* Рисунок на рубашке */
+  --color-border: #887e73; /* Границы полей и разделители */
+  --color-overlay: rgb(24 50 68 / 72%); /* Затемнение под окном */
+
+  /* Фон страницы */
+  --paper-image: url('../assets/images/background.png');
+  --landscape-size: 100% 72%;
+
+  /* Шрифты интерфейса и названия игры */
+  --main-text-font: 'Cormorant', Georgia, 'Times New Roman', serif;
+  --title-font: 'Kashima RUS', var(--main-text-font);
+
+  /* Размеры текста */
+  --h1-font-size: 4rem;
+  --h2-font-size: 2.5rem;
+  --h3-font-size: 1.25rem;
+  --body-font-size: 1rem;
+  --button-font-size: 1.25rem;
+
+  /* Интервалы в тексте */
+  --heading-line-height: 1.125;
+  --title-letter-spacing: 0.02em;
+  --body-line-height: 1.5;
+  --button-line-height: 1.2;
+
+  /* Насыщенность шрифта */
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Отступы */
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* Размеры на экране настроек */
+  --container-width: 1264px;
+  --page-padding: var(--spacing-lg);
+  --settings-width: 336px;
+  --logo-size: 72px;
+  --icon-size: 22px;
+  --select-height: 52px;
+  --select-arrow-size: 8px;
+  --button-height: 56px;
+  --secondary-button-height: 48px;
+  --section-gap: var(--spacing-2xl);
+
+  /* Скругления и границы */
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+}
+
+@media (orientation: portrait) {
+  :root {
+    --landscape-size: max(100%, 84dvh) 54%;
+  }
+}
+
+@media (width < 384px) {
+  :root {
+    --page-padding: var(--spacing-md);
+  }
+}
+
+@media (height < 768px) {
+  :root {
+    --landscape-size: 100% min(54%, 62vw);
+  }
+}
+
+@media (height < 600px) {
+  :root {
+    --section-gap: var(--spacing-lg);
+    --logo-size: 56px;
+    --h1-font-size: 3rem;
+  }
+}
+
+@media (height < 368px) {
+  :root {
+    --page-padding: var(--spacing-xs);
+    --section-gap: var(--spacing-md);
+    --button-height: var(--secondary-button-height);
+  }
+}

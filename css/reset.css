@@ -1,0 +1,67 @@
+/* Включаем отступы и границы в размеры элемента */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Убираем стандартные внешние отступы */
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+/* Сохраняем маркеры у обычных списков в тексте */
+
+:where(ul, ol)[class] {
+  padding: 0;
+  list-style: none;
+}
+
+/* Изображения и видео не выходят за пределы родителя */
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Элементы формы наследуют типографику */
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+button:enabled {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}

@@ -1,0 +1,16 @@
+<svg
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  stroke="#183244"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role="img"
+  aria-label="Найдено пар"
+>
+  <rect x="3.1" y="4.25" width="11.4" height="15.3" rx="1.75" transform="rotate(-13 8.8 12)" />
+  <path d="M16 5.3l4.8 1.1c1 .23 1.5 1.1 1.32 2.06L19.6 20a1.8 1.8 0 0 1-2.18 1.33l-4.1-.94" />
+</svg>

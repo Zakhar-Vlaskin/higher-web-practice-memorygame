@@ -1,0 +1,87 @@
+@import './reset.css';
+@import './fonts.css';
+@import './variables.css';
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--page-padding);
+  /* Нижний слой даёт фактуру бумаги, верхний удерживает пейзаж у края. */
+  background-color: var(--color-paper);
+  background-image: var(--paper-image), var(--paper-image);
+  background-position:
+    left bottom,
+    center top;
+  background-size: var(--landscape-size), cover;
+  background-repeat: no-repeat;
+  color: var(--color-ink);
+  font-family: var(--main-text-font);
+  font-size: var(--body-font-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--body-line-height);
+}
+
+main {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: auto;
+  text-align: center;
+}
+
+/* Заголовки */
+
+h1,
+h2,
+h3 {
+  line-height: var(--heading-line-height);
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2 {
+  letter-spacing: var(--title-letter-spacing);
+}
+
+h1 {
+  font-size: var(--h1-font-size);
+}
+
+h2 {
+  font-size: var(--h2-font-size);
+  font-weight: var(--font-weight-semibold);
+}
+
+h3 {
+  font-size: var(--h3-font-size);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Элементы управления */
+
+button,
+label {
+  font-weight: var(--font-weight-semibold);
+}
+
+button:disabled {
+  color: var(--color-border);
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--focus-offset);
+}
+
+/* Модальные окна */
+
+dialog {
+  background-color: var(--color-paper);
+  color: inherit;
+}
+
+dialog::backdrop {
+  background-color: var(--color-overlay);
+}

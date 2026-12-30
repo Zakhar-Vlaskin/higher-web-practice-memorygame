@@ -1,0 +1,85 @@
+@import './global.css';
+@import './components/button.css';
+@import './components/select.css';
+@import './components/game.css';
+@import './components/card.css';
+@import './components/dialog.css';
+@import './components/results.css';
+@import './components/records.css';
+
+.main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--section-gap);
+}
+
+.brand,
+.settings {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, var(--settings-width));
+}
+
+.settings[hidden],
+.game[hidden] {
+  display: none;
+}
+
+.brand {
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.brand__logo {
+  width: var(--logo-size);
+}
+
+.brand__title {
+  font-family: var(--title-font);
+  font-weight: var(--font-weight-regular);
+}
+
+.settings__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.settings__hint {
+  display: grid;
+  align-items: center;
+  min-height: var(--section-gap);
+}
+
+.settings__hint:has(+ .button--start:enabled) {
+  visibility: hidden;
+}
+
+.settings__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.settings__label {
+  align-self: flex-start;
+}
+
+.settings .button--results {
+  margin-top: var(--spacing-xs);
+}
+
+@media (width > 1024px) and (pointer: fine) {
+  .main {
+    display: grid;
+    grid-template-columns: var(--settings-width);
+    column-gap: var(--spacing-3xl);
+  }
+
+  .brand {
+    align-self: end;
+  }
+}

@@ -1,0 +1,15 @@
+<svg
+  width="24"
+  height="24"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  stroke="#183244"
+  stroke-width="1.8"
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role="img"
+  aria-label="Попытки"
+>
+  <path d="M3.3 10a9 9 0 1 1 2.2 8.3M3.3 4v6H9" />
+</svg>

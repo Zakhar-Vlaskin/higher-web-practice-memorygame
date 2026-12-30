@@ -1,18 +1,165 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru" class="page">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Игра память</title>
-    <link
-      rel="stylesheet"
-      href="./style.css" />
+    <link rel="stylesheet" href="./css/main.css" />
   </head>
   <body class="body">
-    <script
-      type="text/javascript"
-      src="./game.js"></script>
+    <main class="main">
+      <div class="brand">
+        <img class="brand__logo" src="./assets/images/pamyat-logo.svg" alt="logo" />
+        <h1 class="brand__title">Память</h1>
+      </div>
+      <section class="settings">
+        <ul class="settings__list">
+          <li class="settings__item">
+            <label class="settings__label settings__label--mode" for="mode">Режим</label>
+            <select class="settings__select settings__select--mode" name="mode" id="mode" required>
+              <option class="settings__option" value="plain" selected>Простой</option>
+              <option class="settings__option" value="attempts">На количество попыток</option>
+              <option class="settings__option" value="time">На время</option>
+            </select>
+          </li>
+          <li class="settings__item">
+            <label class="settings__label settings__label--difficulty" for="difficulty">
+              Сложность
+            </label>
+            <select
+              class="settings__select settings__select--difficulty"
+              name="difficulty"
+              id="difficulty"
+              required
+            >
+              <option class="settings__option" value="easy" selected>Лёгкий</option>
+              <option class="settings__option" value="medium">Средний</option>
+              <option class="settings__option" value="hard">Сложный</option>
+            </select>
+          </li>
+        </ul>
+        <p class="settings__hint">Чтобы начать, откройте любой список</p>
+        <button class="button button--start" disabled>Начать игру</button>
+        <button class="button button--results">
+          <img
+            class="button__img button__img--results"
+            src="./assets/images/pamyat-trophy.svg"
+            alt=""
+          />
+          Посмотреть результаты
+        </button>
+      </section>
+      <section class="game" hidden>
+        <div class="game__content">
+          <ul class="game__counters">
+            <li class="counter counter--time">
+              <img class="counter__img" src="./assets/images/pamyat-time.svg" alt="" />
+              <span class="counter__label">Время:</span>
+              <span class="counter__value counter__value--time">00:00</span>
+            </li>
+            <li class="counter counter--attempts">
+              <img class="counter__img" src="./assets/images/pamyat-attempts.svg" alt="" />
+              <span class="counter__label">Попыток:</span>
+              <span class="counter__value counter__value--attempts">—</span>
+            </li>
+            <li class="counter counter--pairs">
+              <img class="counter__img" src="./assets/images/pamyat-pairs.svg" alt="" />
+              <span class="counter__label">Найдено пар:</span>
+              <span class="counter__value counter__value--pairs">0/0</span>
+            </li>
+          </ul>
+          <div class="game__actions">
+            <button class="button button--restart">
+              <img
+                class="button__img button__img--restart"
+                src="./assets/images/pamyat-attempts-white.svg"
+                alt=""
+              />
+              Новая игра
+            </button>
+            <button class="button button--settings">
+              <img
+                class="button__img button__img--settings"
+                src="./assets/images/pamyat-settings.svg"
+                alt=""
+              />
+              Вернуться к настройкам
+            </button>
+          </div>
+        </div>
+        <div class="game__board"></div>
+      </section>
+      <dialog class="results" aria-labelledby="results-title">
+        <h2 class="results__title" id="results-title">Итоги игры</h2>
+        <h3 class="results__subtitle">Результат:</h3>
+        <ul class="results__list results__list--current">
+          <li class="results__item">
+            <span class="results__label results__label--time">Затраченное время</span>
+            <span class="results__value results__value--time">—</span>
+          </li>
+          <li class="results__item">
+            <span class="results__label results__label--attempts">Использовано попыток</span>
+            <span class="results__value results__value--attempts">—</span>
+          </li>
+          <li class="results__item">
+            <span class="results__label results__label--pairs">Найдено пар</span>
+            <span class="results__value results__value--pairs">—</span>
+          </li>
+        </ul>
+        <h3 class="results__subtitle">Лучший результат:</h3>
+        <p class="results__best">
+          <span class="results__label results__label--best">Время прохождения</span>
+          <span class="results__value results__value--best">—</span>
+        </p>
+        <button class="button button--close" aria-label="Закрыть окно">
+          <img class="button__img" src="./assets/images/pamyat-close.svg" alt="" />
+        </button>
+      </dialog>
+      <dialog class="records" aria-labelledby="records-title">
+        <table class="records__table">
+          <caption class="records__caption" id="records-title">Рекорды</caption>
+          <thead class="records__head">
+            <tr class="records__row">
+              <th class="records__heading" scope="col">Режим</th>
+              <th class="records__heading" scope="col">Лёгкий</th>
+              <th class="records__heading" scope="col">Средний</th>
+              <th class="records__heading" scope="col">Сложный</th>
+            </tr>
+          </thead>
+          <tbody class="records__body">
+            <tr class="records__row">
+              <th class="records__heading" scope="row">Простой</th>
+              <td class="records__cell" data-mode="plain" data-difficulty="easy">—</td>
+              <td class="records__cell" data-mode="plain" data-difficulty="medium">—</td>
+              <td class="records__cell" data-mode="plain" data-difficulty="hard">—</td>
+            </tr>
+            <tr class="records__row">
+              <th class="records__heading" scope="row">На время</th>
+              <td class="records__cell" data-mode="time" data-difficulty="easy">—</td>
+              <td class="records__cell" data-mode="time" data-difficulty="medium">—</td>
+              <td class="records__cell" data-mode="time" data-difficulty="hard">—</td>
+            </tr>
+            <tr class="records__row">
+              <th class="records__heading" scope="row">На попытки</th>
+              <td class="records__cell" data-mode="attempts" data-difficulty="easy">—</td>
+              <td class="records__cell" data-mode="attempts" data-difficulty="medium">—</td>
+              <td class="records__cell" data-mode="attempts" data-difficulty="hard">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="button button--close" aria-label="Закрыть окно">
+          <img class="button__img" src="./assets/images/pamyat-close.svg" alt="" />
+        </button>
+      </dialog>
+      <template class="card-template" id="card">
+        <button class="card" type="button" aria-label="Открыть карточку">
+          <span class="card__inner">
+            <img alt="" class="card__img card__front" />
+            <img src="./assets/images/card-back.svg" alt="" class="card__img card__back" />
+          </span>
+        </button>
+      </template>
+    </main>
+    <script type="text/javascript" src="./game.js"></script>
   </body>
 </html>

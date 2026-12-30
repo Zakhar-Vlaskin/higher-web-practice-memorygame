@@ -1,0 +1,76 @@
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  width: 100%;
+}
+
+.game__content {
+  /* Счётчики, поле и кнопки участвуют в одной вертикальной раскладке. */
+  display: contents;
+}
+
+.game__board {
+  --board-columns: 3;
+  display: grid;
+  gap: var(--spacing-md);
+  grid-template-columns: repeat(var(--board-columns), minmax(0, 1fr));
+  width: 428px;
+  max-width: 100%;
+}
+
+/* Для полей больше 12 карточек нужны четыре колонки. */
+.game__board:has(> .card:nth-child(13)) {
+  --board-columns: 4;
+}
+
+.game__counters,
+.game__actions {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, var(--settings-width));
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--h3-font-size);
+  border-bottom: 1px solid var(--color-gold);
+  padding: var(--spacing-sm);
+}
+
+.counter__value {
+  margin-inline-start: auto;
+}
+
+.game__actions {
+  order: 1;
+  gap: var(--spacing-xs);
+}
+
+@media (width < 1200px) {
+  .game__board {
+    gap: var(--spacing-xs);
+  }
+}
+
+@media (width > 1024px) and (pointer: fine) {
+  /* Счётчики и поле занимают ячейки общей сетки с логотипом и заголовком. */
+  .game {
+    display: contents;
+  }
+
+  .game__content {
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    gap: var(--spacing-lg);
+  }
+
+  .game__board {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}

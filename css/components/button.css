@@ -1,0 +1,68 @@
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-height: var(--secondary-button-height);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--button-font-size);
+  line-height: var(--button-line-height);
+}
+
+.button--start,
+.button--restart {
+  min-height: var(--button-height);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.button--close {
+  --button-transform-duration: 0.3s;
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  width: var(--secondary-button-height);
+  padding: 0;
+}
+
+.button__img {
+  flex-shrink: 0;
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.button:disabled {
+  background-color: var(--color-border);
+  color: var(--color-paper);
+}
+
+@media (hover: hover) {
+  .button--start:enabled:hover,
+  .button--restart:enabled:hover {
+    background-color: var(--color-accent);
+  }
+
+  .button--results:enabled:hover,
+  .button--settings:enabled:hover {
+    border-color: var(--color-accent);
+  }
+
+  .button--close:enabled:hover {
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform var(--button-transform-duration, 0.12s) ease;
+  }
+
+  .button:enabled:active {
+    transform: scale(0.95);
+  }
+}

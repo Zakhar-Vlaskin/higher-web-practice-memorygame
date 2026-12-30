@@ -1,0 +1,44 @@
+dialog {
+  width: min(90%, 520px);
+  margin: auto;
+  padding: var(--spacing-lg);
+  padding-top: calc(var(--secondary-button-height) + 2 * var(--spacing-md));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.results__title--win::before,
+.records__caption::before {
+  content: '';
+  position: absolute;
+  top: var(--spacing-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
+  background: url('../../assets/images/pamyat-trophy.svg') center / contain no-repeat;
+}
+
+@media (width < 360px) {
+  dialog {
+    padding-inline: var(--spacing-sm);
+  }
+}
+
+/* На низких экранах кубок и заголовок занимают одну строку. */
+@media (height < 520px) and (width >= 480px) {
+  dialog {
+    padding-block: var(--spacing-md);
+  }
+
+  .results__title,
+  .records__caption {
+    padding-inline: var(--secondary-button-height);
+  }
+
+  .results__title--win::before,
+  .records__caption::before {
+    left: var(--spacing-lg);
+    transform: none;
+  }
+}
